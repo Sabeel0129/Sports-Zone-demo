@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPORTS ZONE | Sports and Sports Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION -->
+  <header class="navbar">
+    <a href="#home" class="logo">SPORTS <span>ZONE</span></a>
+    <nav id="navMenu" class="nav-menu" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#sports">Sports</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="cartButton" class="btn small">Cart (<span id="cartCount">0</span>)</button>
+      <button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section id="home" class="hero">
+      <h1>WELCOME TO SPORTS ZONE</h1>
+      <p>Your passion, your game, your victory.</p>
+      <a href="#sports" class="btn">Explore Sports</a>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about" class="section">
+      <h2>ABOUT US</h2>
+      <p class="intro">Sports Zone is for players and fans of every level. Discover popular sports, find the right gear and get inspired to play.</p>
+      <div class="grid about-grid">
+        <article class="card text-card">
+          <h3>Our Mission</h3>
+          <p>To encourage people to stay active by making sport easy to explore and enjoy.</p>
+        </article>
+        <article class="card text-card">
+          <h3>Our Vision</h3>
+          <p>A community where everyone has the confidence and the equipment to play.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. POPULAR SPORTS (cards are created by script.js) -->
+    <section id="sports" class="section alt">
+      <h2>Popular Sports</h2>
+      <label for="sportSearch" class="sr-only">Search sports by name</label>
+      <input type="search" id="sportSearch" class="search" placeholder="Search sports, e.g. Cricket">
+      <div id="sportsGrid" class="grid sports-grid"></div>
+      <p id="noResults" class="intro" role="status" hidden>No sport matches your search. Try another name.</p>
+    </section>
+
+    <!-- 5. PRODUCTS (cards are created by script.js) -->
+    <section id="products" class="section">
+      <h2>Our Products</h2>
+      <p class="intro">Prices shown are sample prices for demonstration only.</p>
+      <div id="productGrid" class="grid product-grid"></div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="section alt">
+      <h2>Contact Us</h2>
+      <form id="contactForm" class="contact-form">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required minlength="3" autocomplete="name">
+        <small class="error" id="nameError"></small>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required autocomplete="email">
+        <small class="error" id="emailError"></small>
+
+        <label for="subject">Subject</label>
+        <select id="subject" required>
+          <option value="">Choose a subject</option>
+          <option>General enquiry</option>
+          <option>Product question</option>
+          <option>Feedback</option>
+        </select>
+        <small class="error" id="subjectError"></small>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" required minlength="10"></textarea>
+        <small class="error" id="messageError"></small>
+
+        <button type="submit" class="btn">Submit</button>
+        <p id="formStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <a href="#home" class="logo">SPORTS <span>ZONE</span></a>
+    <p>Play Hard. Stay Strong. Win Big.</p>
+    <nav aria-label="Footer">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#sports">Sports</a><a href="#products">Products</a><a href="#contact">Contact</a>
+    </nav>
+    <!-- Replace these with your own social profile links -->
+    <div>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <p>&copy; <span id="year"></span> Sports Zone. All rights reserved.</p>
+  </footer>
+
+  <!-- Product details popup -->
+  <dialog id="detailsDialog">
+    <h3 id="detailsTitle"></h3>
+    <p id="detailsText"></p>
+    <p id="detailsPrice" class="price"></p>
+    <form method="dialog"><button class="btn small">Close</button></form>
+  </dialog>
+
+  <!-- Shopping cart popup -->
+  <dialog id="cartDialog">
+    <h3>Your Cart</h3>
+    <ul id="cartItems"></ul>
+    <p class="price">Total: <span id="cartTotal">₹0</span></p>
+    <p class="note">Demo cart only. No payment is taken.</p>
+    <form method="dialog"><button class="btn small">Close</button></form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
